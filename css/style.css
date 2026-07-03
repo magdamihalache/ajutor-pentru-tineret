@@ -435,6 +435,90 @@ a { color: inherit; text-decoration: none; }
   padding: 24px 0;
   font-size: 13.5px;
   color: rgba(255,255,255,0.45);
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 20px;
+  justify-content: space-between;
+}
+.footer-bottom a{ transition: color 0.2s ease; }
+.footer-bottom a:hover{ color: rgba(255,255,255,0.8); }
+
+/* ---------- Legal page (politica de confidențialitate) ---------- */
+.page-hero{ padding: 64px 0 24px; position: relative; z-index: 1; }
+.page-hero h1{
+  font-size: clamp(1.9rem, 3.2vw, 2.6rem);
+  line-height: 1.15;
+  max-width: 720px;
+  margin-bottom: 16px;
+}
+.page-hero .lead{ color: var(--ink-soft); font-size: 16.5px; max-width: 640px; }
+.page-updated{ color: var(--ink-soft); font-size: 13.5px; margin-top: 18px; }
+
+.legal{ padding: 24px 0 96px; position: relative; z-index: 1; }
+.legal-content{ max-width: 780px; }
+.legal-content h2{
+  font-size: 21px;
+  margin-top: 44px;
+  margin-bottom: 14px;
+  scroll-margin-top: 100px;
+}
+.legal-content h2:first-child{ margin-top: 0; }
+.legal-content p{ color: var(--ink-soft); font-size: 15.5px; margin-bottom: 14px; }
+.legal-content ul{ color: var(--ink-soft); font-size: 15.5px; margin: 0 0 14px 20px; }
+.legal-content li{ margin-bottom: 8px; }
+.legal-content strong{ color: var(--ink); }
+.legal-content a{ color: var(--accent-dark); text-decoration: underline; text-underline-offset: 2px; }
+.legal-content a:hover{ color: var(--accent); }
+
+.legal-toc{
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 10px;
+  padding: 18px 20px;
+  background: var(--white);
+  border-radius: var(--radius-sm);
+  box-shadow: 0 16px 40px -28px rgba(28,35,29,0.35);
+  margin-bottom: 12px;
+}
+.legal-toc a{
+  font-size: 13.5px;
+  font-weight: 500;
+  color: var(--ink-soft);
+  padding: 6px 12px;
+  border-radius: 999px;
+  background: var(--cream-tint);
+  text-decoration: none;
+}
+.legal-toc a:hover{ background: rgba(228,98,47,0.12); color: var(--accent-dark); }
+
+/* ---------- Cookie banner ---------- */
+.cookie-banner{
+  position: fixed;
+  left: 16px;
+  right: 16px;
+  bottom: 16px;
+  z-index: 200;
+  background: var(--ink);
+  color: rgba(255,255,255,0.85);
+  border-radius: var(--radius-md);
+  box-shadow: 0 20px 50px -16px rgba(0,0,0,0.45);
+  padding: 20px 24px;
+  max-width: 720px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  transform: translateY(140%);
+  transition: transform 0.5s ease;
+}
+.cookie-banner.visible{ transform: translateY(0); }
+.cookie-banner p{ font-size: 14px; line-height: 1.55; margin: 0; flex: 1; }
+.cookie-banner a{ color: var(--white); text-decoration: underline; text-underline-offset: 2px; }
+.cookie-banner .btn{ flex-shrink: 0; }
+
+@media (max-width: 560px){
+  .cookie-banner{ flex-direction: column; align-items: stretch; text-align: left; padding: 18px 20px; left: 12px; right: 12px; bottom: 12px; }
+  .cookie-banner .btn{ width: 100%; }
 }
 
 /* ---------- Reveal animation ---------- */
@@ -454,6 +538,7 @@ a { color: inherit; text-decoration: none; }
   .hero-inner{ grid-template-columns: 1fr; }
   .hero-media{ order: -1; }
   .hero-media img{ height: 320px; }
+  .hero-media-shape{ inset: 6px; }
 
   .about-inner{ grid-template-columns: 1fr; gap: 36px; }
   .about-media img{ height: 300px; }

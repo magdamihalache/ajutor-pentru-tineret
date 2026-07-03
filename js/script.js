@@ -59,3 +59,16 @@ if (copyIbanBtn) {
     }
   });
 }
+
+// Cookie notice
+const cookieBanner = document.getElementById('cookieBanner');
+const cookieAcceptBtn = document.getElementById('cookieAccept');
+if (cookieBanner && cookieAcceptBtn) {
+  if (!localStorage.getItem('cookieNoticeDismissed')) {
+    setTimeout(() => cookieBanner.classList.add('visible'), 600);
+  }
+  cookieAcceptBtn.addEventListener('click', () => {
+    cookieBanner.classList.remove('visible');
+    localStorage.setItem('cookieNoticeDismissed', '1');
+  });
+}
