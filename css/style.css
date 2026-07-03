@@ -435,7 +435,8 @@ a { color: inherit; text-decoration: none; }
 .footer-links, .footer-contact{ display: flex; flex-direction: column; gap: 12px; font-size: 14.5px; }
 .footer-links a:hover, .footer-contact a:hover{ color: var(--white); }
 .footer-bottom{
-  padding: 24px 0;
+  padding-top: 24px;
+  padding-bottom: 24px;
   font-size: 13.5px;
   color: rgba(255,255,255,0.45);
   display: flex;
