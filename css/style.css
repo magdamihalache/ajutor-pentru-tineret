@@ -367,6 +367,7 @@ a { color: inherit; text-decoration: none; }
   padding: 56px;
   box-shadow: 0 16px 40px -24px rgba(28,35,29,0.25);
 }
+.contact-copy, .contact-details{ min-width: 0; }
 .contact-copy h2{
   font-size: clamp(1.5rem, 2.2vw, 2rem);
   line-height: 1.25;
@@ -387,6 +388,7 @@ a { color: inherit; text-decoration: none; }
   border-radius: var(--radius-sm);
   background: var(--cream);
   transition: background 0.2s ease, transform 0.2s ease;
+  min-width: 0;
 }
 .contact-item:hover{ background: var(--cream-tint); transform: translateX(4px); }
 .contact-icon{
@@ -399,8 +401,9 @@ a { color: inherit; text-decoration: none; }
   background: rgba(228,98,47,0.12);
   flex-shrink: 0;
 }
+.contact-item > span:last-child{ min-width: 0; }
 .contact-label{ display: block; font-size: 12.5px; color: var(--ink-soft); margin-bottom: 2px; }
-.contact-value{ display: block; font-weight: 600; font-family: 'Plus Jakarta Sans', sans-serif; font-size: 15.5px; }
+.contact-value{ display: block; font-weight: 600; font-family: 'Plus Jakarta Sans', sans-serif; font-size: 15.5px; overflow-wrap: anywhere; }
 
 /* ---------- Footer ---------- */
 .site-footer{
@@ -554,6 +557,7 @@ a { color: inherit; text-decoration: none; }
   .contact-panel{ grid-template-columns: 1fr; padding: 40px 28px; gap: 28px; }
 
   .footer-inner{ grid-template-columns: 1fr; gap: 32px; }
+  .footer-brand p{ max-width: none; }
 }
 
 @media (max-width: 560px){
