@@ -422,7 +422,6 @@ a { color: inherit; text-decoration: none; }
   border-bottom: 1px solid rgba(255,255,255,0.12);
 }
 .footer-brand p{ margin-top: 16px; font-size: 14.5px; color: rgba(255,255,255,0.55); max-width: 320px; }
-.footer-legal-id{ margin-top: 10px !important; font-size: 12.5px !important; color: rgba(255,255,255,0.4) !important; max-width: none !important; }
 .footer-heading{
   display: block;
   font-family: 'Plus Jakarta Sans', sans-serif;
