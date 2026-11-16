@@ -60,6 +60,48 @@ if (copyIbanBtn) {
   });
 }
 
+// Email shown only on click (the address is never written whole in the HTML)
+document.querySelectorAll('.email-reveal').forEach(btn => {
+  btn.addEventListener('click', () => {
+    const address = btn.dataset.u + '@' + btn.dataset.d;
+    const link = document.createElement('a');
+    link.href = 'mailto:' + address;
+    link.textContent = address;
+    link.className = btn.className.replace('email-reveal', 'email-revealed');
+    btn.replaceWith(link);
+    link.focus();
+  });
+});
+
+// Contact form (Netlify Forms)
+const contactForm = document.getElementById('contactForm');
+const formStatus = document.getElementById('formStatus');
+if (contactForm && formStatus) {
+  contactForm.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const submitBtn = contactForm.querySelector('button[type="submit"]');
+    submitBtn.disabled = true;
+    formStatus.className = 'form-status';
+    formStatus.textContent = 'Se trimite...';
+    try {
+      const res = await fetch('/', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+        body: new URLSearchParams(new FormData(contactForm)).toString()
+      });
+      if (!res.ok) throw new Error(res.status);
+      contactForm.reset();
+      formStatus.classList.add('is-success');
+      formStatus.textContent = 'Mulțumim! Mesajul tău a ajuns la noi și îți răspundem cât de repede putem.';
+    } catch (err) {
+      formStatus.classList.add('is-error');
+      formStatus.textContent = 'Mesajul nu a putut fi trimis. Te rugăm să încerci din nou sau să ne suni.';
+    } finally {
+      submitBtn.disabled = false;
+    }
+  });
+}
+
 // Cookie notice
 const cookieBanner = document.getElementById('cookieBanner');
 const cookieAcceptBtn = document.getElementById('cookieAccept');
