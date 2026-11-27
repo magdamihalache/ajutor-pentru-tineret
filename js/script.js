@@ -60,13 +60,19 @@ if (copyIbanBtn) {
   });
 }
 
-// Email shown only on click (the address is never written whole in the HTML)
+// Email and phone shown only on click (never written whole in the HTML)
 document.querySelectorAll('.email-reveal').forEach(btn => {
   btn.addEventListener('click', () => {
-    const address = btn.dataset.u + '@' + btn.dataset.d;
     const link = document.createElement('a');
-    link.href = 'mailto:' + address;
-    link.textContent = address;
+    if (btn.dataset.p1) {
+      const phone = btn.dataset.p1 + ' ' + btn.dataset.p2;
+      link.href = 'tel:' + phone.replace(/\s+/g, '');
+      link.textContent = phone;
+    } else {
+      const address = btn.dataset.u + '@' + btn.dataset.d;
+      link.href = 'mailto:' + address;
+      link.textContent = address;
+    }
     link.className = btn.className.replace('email-reveal', 'email-revealed');
     btn.replaceWith(link);
     link.focus();
